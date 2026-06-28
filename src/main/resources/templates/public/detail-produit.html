@@ -1,92 +1,173 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title th:text="${produit.name} + ' — StoreShop'">Détail Produit</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" />
+    <link
+      rel="stylesheet"
+      th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}"
+    />
     <link rel="stylesheet" th:href="@{/css/public.css}" />
-</head>
-<body>
-
-<!-- ===== NAVBAR ===== -->
-<nav class="pub-nav">
-    <a th:href="@{/}" class="pub-nav-brand">
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="pub-nav">
+      <a th:href="@{/}" class="pub-nav-brand">
         <div class="brand-dot">SS</div>
         <span class="brand-name">StoreShop</span>
-    </a>
-    <ul class="pub-nav-links">
+      </a>
+      <ul class="pub-nav-links">
         <li><a th:href="@{/produits}" class="nav-link-hide">Catalogue</a></li>
-        <li sec:authorize="isAnonymous()"><a th:href="@{/login}">Connexion</a></li>
-        <li sec:authorize="isAnonymous()"><a th:href="@{/register}" class="nav-cta">Créer un compte</a></li>
-        <li sec:authorize="isAuthenticated()"><a th:href="@{/panier}">Panier <span class="cart-pill" th:text="${cartCount}">0</span></a></li>
-        <li sec:authorize="isAuthenticated()"><a th:href="@{/commandes}">Mes commandes</a></li>
-        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/dashboard}" class="nav-cta">Dashboard</a></li>
-    </ul>
-</nav>
+        <li sec:authorize="isAnonymous()">
+          <a th:href="@{/login}">Connexion</a>
+        </li>
+        <li sec:authorize="isAnonymous()">
+          <a th:href="@{/register}" class="nav-cta">Créer un compte</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <a th:href="@{/panier}"
+            >Panier <span class="cart-pill" th:text="${cartCount}">0</span></a
+          >
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <a th:href="@{/commandes}">Mes commandes</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <form
+            th:action="@{/logout}"
+            method="post"
+            style="display: inline; margin: 0; padding: 0"
+          >
+            <button
+              type="submit"
+              class="nav-link-hide"
+              style="
+                background: none;
+                border: none;
+                color: inherit;
+                cursor: pointer;
+              "
+            >
+              Déconnexion
+            </button>
+          </form>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+          <a th:href="@{/admin/dashboard}" class="nav-cta">Dashboard</a>
+        </li>
+      </ul>
+    </nav>
 
-<div style="padding: clamp(32px,4vw,60px) clamp(20px,5vw,60px);">
+    <div style="padding: clamp(32px, 4vw, 60px) clamp(20px, 5vw, 60px)">
+      <a th:href="@{/produits}" class="detail-back">Retour au catalogue</a>
 
-    <a th:href="@{/produits}" class="detail-back">Retour au catalogue</a>
-
-    <div class="detail-shell">
-
+      <div class="detail-shell">
         <!-- Image -->
         <div class="detail-media">
-            <img th:if="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
-                 th:src="${produit.imageUrl}" th:alt="${produit.name}">
-              <div th:unless="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
-                  class="detail-placeholder">Image</div>
+          <img
+            th:if="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
+            th:src="${produit.imageUrl}"
+            th:alt="${produit.name}"
+          />
+          <div
+            th:unless="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
+            class="detail-placeholder"
+          >
+            Image
+          </div>
         </div>
 
         <!-- Infos -->
         <div>
-            <span class="detail-cat" th:text="${produit.categorie != null ? produit.categorie.nom : 'Général'}"></span>
+          <span
+            class="detail-cat"
+            th:text="${produit.categorie != null ? produit.categorie.nom : 'Général'}"
+          ></span>
 
-            <h1 class="detail-title" th:text="${produit.name}"></h1>
+          <h1 class="detail-title" th:text="${produit.name}"></h1>
 
-            <p class="detail-description"
-               th:text="${produit.description != null and !produit.description.isEmpty() ? produit.description : 'Aucune description disponible.'}"></p>
+          <p
+            class="detail-description"
+            th:text="${produit.description != null and !produit.description.isEmpty() ? produit.description : 'Aucune description disponible.'}"
+          ></p>
 
-            <!-- Stats bar -->
-            <div class="detail-stats">
-                <div>
-                    <div class="detail-stat-label">Prix</div>
-                    <div class="detail-stat-value amber"
-                         th:text="${#numbers.formatDecimal(produit.price, 1, 2)} + ' €'"></div>
-                </div>
-                <div style="width:1px;background:rgba(247,244,238,0.12);"></div>
-                <div>
-                    <div class="detail-stat-label">Stock</div>
-                    <div class="detail-stat-value" th:text="${produit.stock} + ' unités'"></div>
-                </div>
+          <!-- Stats bar -->
+          <div class="detail-stats">
+            <div>
+              <div class="detail-stat-label">Prix</div>
+              <div
+                class="detail-stat-value amber"
+                th:text="${#numbers.formatDecimal(produit.price, 1, 2)} + ' €'"
+              ></div>
             </div>
-
-            <!-- CTA -->
-            <div class="detail-callout" sec:authorize="isAnonymous()">
-                <h3>Intéressé par ce produit ?</h3>
-                <p>Créez un compte client pour accéder à toutes vos fonctionnalités dédiées.</p>
-                <a th:href="@{/register}" class="btn-ink">Créer un compte</a>
+            <div
+              style="width: 1px; background: rgba(247, 244, 238, 0.12)"
+            ></div>
+            <div>
+              <div class="detail-stat-label">Stock</div>
+              <div
+                class="detail-stat-value"
+                th:text="${produit.stock} + ' unités'"
+              ></div>
             </div>
+          </div>
 
-            <div class="detail-callout" sec:authorize="isAuthenticated()"
-                 style="background:rgba(45,90,61,0.07);border-color:rgba(45,90,61,0.15);">
-                <h3>Ajoutez au panier</h3>
-                <p>Sélectionnez la quantité puis validez.</p>
-                <form th:action="@{/panier/add}" method="post" class="detail-cart-form">
-                    <input type="hidden" name="produitId" th:value="${produit.id}">
-                    <input type="hidden" name="returnUrl" th:value="${'/produits/detail?id=' + produit.id}">
-                    <div class="detail-cart-row">
-                        <input type="number" name="quantity" min="1" th:attr="max=${produit.stock}" value="1">
-                        <button type="submit" class="btn-ink" th:disabled="${produit.stock <= 0}">Ajouter au panier</button>
-                    </div>
-                </form>
-                <a th:href="@{/panier}" class="btn-ghost-ink">Voir mon panier</a>
-            </div>
+          <!-- CTA -->
+          <div class="detail-callout" sec:authorize="isAnonymous()">
+            <h3>Intéressé par ce produit ?</h3>
+            <p>
+              Créez un compte client pour accéder à toutes vos fonctionnalités
+              dédiées.
+            </p>
+            <a th:href="@{/register}" class="btn-ink">Créer un compte</a>
+          </div>
+
+          <div
+            class="detail-callout"
+            sec:authorize="isAuthenticated()"
+            style="
+              background: rgba(45, 90, 61, 0.07);
+              border-color: rgba(45, 90, 61, 0.15);
+            "
+          >
+            <h3>Ajoutez au panier</h3>
+            <p>Sélectionnez la quantité puis validez.</p>
+            <form
+              th:action="@{/panier/add}"
+              method="post"
+              class="detail-cart-form"
+            >
+              <input type="hidden" name="produitId" th:value="${produit.id}" />
+              <input
+                type="hidden"
+                name="returnUrl"
+                th:value="${'/produits/detail?id=' + produit.id}"
+              />
+              <div class="detail-cart-row">
+                <input
+                  type="number"
+                  name="quantity"
+                  min="1"
+                  th:attr="max=${produit.stock}"
+                  value="1"
+                />
+                <button
+                  type="submit"
+                  class="btn-ink"
+                  th:disabled="${produit.stock <= 0}"
+                >
+                  Ajouter au panier
+                </button>
+              </div>
+            </form>
+            <a th:href="@{/panier}" class="btn-ghost-ink">Voir mon panier</a>
+          </div>
         </div>
+      </div>
     </div>
-</div>
-
-</body>
+  </body>
 </html>

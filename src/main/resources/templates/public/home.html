@@ -1,50 +1,96 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Catalogue — StoreShop</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" />
+    <link
+      rel="stylesheet"
+      th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}"
+    />
     <link rel="stylesheet" th:href="@{/css/public.css}" />
-</head>
-<body>
-
-<!-- ===== NAVBAR ===== -->
-<nav class="pub-nav">
-    <a th:href="@{/}" class="pub-nav-brand">
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="pub-nav">
+      <a th:href="@{/}" class="pub-nav-brand">
         <div class="brand-dot">SS</div>
         <span class="brand-name">StoreShop</span>
-    </a>
-    <ul class="pub-nav-links">
+      </a>
+      <ul class="pub-nav-links">
         <li><a th:href="@{/produits}" class="nav-link-hide">Catalogue</a></li>
-        <li sec:authorize="isAnonymous()"><a th:href="@{/login}">Connexion</a></li>
-        <li sec:authorize="isAnonymous()"><a th:href="@{/register}" class="nav-cta">Créer un compte</a></li>
-        <li sec:authorize="isAuthenticated()"><a th:href="@{/panier}">Panier <span class="cart-pill" th:text="${cartCount}">0</span></a></li>
-        <li sec:authorize="isAuthenticated()"><a th:href="@{/commandes}">Mes commandes</a></li>
-        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/dashboard}" class="nav-cta">Dashboard</a></li>
-    </ul>
-</nav>
+        <li sec:authorize="isAnonymous()">
+          <a th:href="@{/login}">Connexion</a>
+        </li>
+        <li sec:authorize="isAnonymous()">
+          <a th:href="@{/register}" class="nav-cta">Créer un compte</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <a th:href="@{/panier}"
+            >Panier <span class="cart-pill" th:text="${cartCount}">0</span></a
+          >
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <a th:href="@{/commandes}">Mes commandes</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <form
+            th:action="@{/logout}"
+            method="post"
+            style="display: inline; margin: 0; padding: 0"
+          >
+            <button
+              type="submit"
+              class="nav-link-hide"
+              style="
+                background: none;
+                border: none;
+                color: inherit;
+                cursor: pointer;
+              "
+            >
+              Déconnexion
+            </button>
+          </form>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+          <a th:href="@{/admin/dashboard}" class="nav-cta">Dashboard</a>
+        </li>
+      </ul>
+    </nav>
 
-<!-- ===== HERO ===== -->
-<section class="pub-hero">
-    <div class="hero-left">
+    <!-- ===== HERO ===== -->
+    <section class="pub-hero">
+      <div class="hero-left">
         <!-- <span class="hero-eyebrow">Catalogue public</span> -->
         <h1 class="hero-headline">
-            Explorez.<br>
-            <em>Découvrez.</em><br>
-            Achetez.
+          Explorez.<br />
+          <em>Découvrez.</em><br />
+          Achetez.
         </h1>
-        <p class="hero-sub">Parcourez notre sélection de produits, filtrez par catégorie et consultez chaque fiche en détail — sans inscription requise.</p>
+        <p class="hero-sub">
+          Parcourez notre sélection de produits, filtrez par catégorie et
+          consultez chaque fiche en détail — sans inscription requise.
+        </p>
         <div class="hero-btns">
-            <a th:href="@{/produits}" class="btn-ink">Voir le catalogue</a>
-            <a th:href="@{/register}" class="btn-ghost-ink" sec:authorize="isAnonymous()">Créer un compte</a>
+          <a th:href="@{/produits}" class="btn-ink">Voir le catalogue</a>
+          <a
+            th:href="@{/register}"
+            class="btn-ghost-ink"
+            sec:authorize="isAnonymous()"
+            >Créer un compte</a
+          >
         </div>
-    </div>
-    <div class="hero-right">
-        <img class="hero-img-main"
-             src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80&fit=crop"
-             alt="Produits">
+      </div>
+      <div class="hero-right">
+        <img
+          class="hero-img-main"
+          src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80&fit=crop"
+          alt="Produits"
+        />
         <div class="hero-img-overlay"></div>
         <!-- <div class="hero-stat-pill">
             <div>
@@ -53,80 +99,118 @@
             </div>
             <span style="font-size:12px;">Produits</span>
         </div> -->
-    </div>
-</section>
+      </div>
+    </section>
 
-<!-- ===== FILTER TOOLBAR ===== -->
-<div class="pub-toolbar">
-    <form method="get" th:action="@{/produits}" class="pub-toolbar-inner">
+    <!-- ===== FILTER TOOLBAR ===== -->
+    <div class="pub-toolbar">
+      <form method="get" th:action="@{/produits}" class="pub-toolbar-inner">
         <div class="toolbar-field">
-            <label for="search">Recherche</label>
-            <input id="search" type="text" name="search" th:value="${search}"
-                   placeholder="Nom, description, catégorie...">
+          <label for="search">Recherche</label>
+          <input
+            id="search"
+            type="text"
+            name="search"
+            th:value="${search}"
+            placeholder="Nom, description, catégorie..."
+          />
         </div>
         <div class="toolbar-field">
-            <label for="categorieId">Catégorie</label>
-            <select id="categorieId" name="categorieId">
-                <option value="">Toutes les catégories</option>
-                <option th:each="cat : ${categories}"
-                        th:value="${cat.id}"
-                        th:text="${cat.nom}"
-                        th:selected="${selectedCategorieId != null and selectedCategorieId == cat.id}"></option>
-            </select>
+          <label for="categorieId">Catégorie</label>
+          <select id="categorieId" name="categorieId">
+            <option value="">Toutes les catégories</option>
+            <option
+              th:each="cat : ${categories}"
+              th:value="${cat.id}"
+              th:text="${cat.nom}"
+              th:selected="${selectedCategorieId != null and selectedCategorieId == cat.id}"
+            ></option>
+          </select>
         </div>
         <div class="toolbar-action">
-            <label style="visibility:hidden;font-size:10px;">Action</label>
-            <button type="submit" class="btn-amber" style="width:100%;">Filtrer</button>
+          <label style="visibility: hidden; font-size: 10px">Action</label>
+          <button type="submit" class="btn-amber" style="width: 100%">
+            Filtrer
+          </button>
         </div>
-    </form>
-</div>
-
-<!-- ===== CATALOGUE ===== -->
-<section class="pub-section">
-    <div class="section-header">
-        <h2 class="section-title">Nos Produits</h2>
-        <span class="section-count" th:text="${#lists.size(ListeProduit)} + ' résultat(s)'"></span>
+      </form>
     </div>
 
-    <div class="product-grid">
+    <!-- ===== CATALOGUE ===== -->
+    <section class="pub-section">
+      <div class="section-header">
+        <h2 class="section-title">Nos Produits</h2>
+        <span
+          class="section-count"
+          th:text="${#lists.size(ListeProduit)} + ' résultat(s)'"
+        ></span>
+      </div>
+
+      <div class="product-grid">
         <article class="product-card" th:each="produit : ${ListeProduit}">
-            <div class="product-card-media">
-                 <img th:if="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
-                     th:src="@{${produit.imageUrl}}" th:alt="${produit.name}">
-                 <div th:unless="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
-                     class="product-card-placeholder">Image</div>
+          <div class="product-card-media">
+            <img
+              th:if="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
+              th:src="@{${produit.imageUrl}}"
+              th:alt="${produit.name}"
+            />
+            <div
+              th:unless="${produit.imageUrl != null and !produit.imageUrl.isEmpty()}"
+              class="product-card-placeholder"
+            >
+              Image
             </div>
-            <div class="product-card-body">
-                <div class="product-card-meta">
-                    <span class="cat-tag" th:text="${produit.categorie != null ? produit.categorie.nom : 'Général'}"></span>
-                    <span th:if="${produit.stock > 0}" class="stock-ok" th:text="${produit.stock} + ' en stock'"></span>
-                    <span th:unless="${produit.stock > 0}" class="stock-low">Rupture</span>
-                </div>
-                <h2 th:text="${produit.name}"></h2>
-                <p th:text="${produit.description != null and !produit.description.isEmpty() ? produit.description : 'Aucune description.'}"></p>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-meta">
+              <span
+                class="cat-tag"
+                th:text="${produit.categorie != null ? produit.categorie.nom : 'Général'}"
+              ></span>
+              <span
+                th:if="${produit.stock > 0}"
+                class="stock-ok"
+                th:text="${produit.stock} + ' en stock'"
+              ></span>
+              <span th:unless="${produit.stock > 0}" class="stock-low"
+                >Rupture</span
+              >
             </div>
-            <div class="product-card-footer">
-                <span class="product-price" th:text="${#numbers.formatDecimal(produit.price, 1, 2)} + ' €'"></span>
-                <a class="btn-detail" th:href="@{/produits/detail(id=${produit.id})}">Détail</a>
-            </div>
+            <h2 th:text="${produit.name}"></h2>
+            <p
+              th:text="${produit.description != null and !produit.description.isEmpty() ? produit.description : 'Aucune description.'}"
+            ></p>
+          </div>
+          <div class="product-card-footer">
+            <span
+              class="product-price"
+              th:text="${#numbers.formatDecimal(produit.price, 1, 2)} + ' €'"
+            ></span>
+            <a
+              class="btn-detail"
+              th:href="@{/produits/detail(id=${produit.id})}"
+              >Détail</a
+            >
+          </div>
         </article>
 
         <div class="empty-state" th:if="${#lists.isEmpty(ListeProduit)}">
-            <div class="empty-state-icon">Aucun resultat</div>
-            <h3>Aucun produit trouvé</h3>
-            <p>Essayez une autre recherche ou retirez le filtre catégorie.</p>
-            <a th:href="@{/produits}" class="btn-ink">Réinitialiser</a>
+          <div class="empty-state-icon">Aucun resultat</div>
+          <h3>Aucun produit trouvé</h3>
+          <p>Essayez une autre recherche ou retirez le filtre catégorie.</p>
+          <a th:href="@{/produits}" class="btn-ink">Réinitialiser</a>
         </div>
-    </div>
+      </div>
 
-    <!-- Pagination -->
-    <div class="pub-pagination" th:if="${pages != null and pages.length > 1}">
-        <a th:each="pageRef,status : ${pages}"
-           th:href="@{/produits(page=${status.index}, search=${search}, categorieId=${selectedCategorieId})}"
-           th:text="${status.index + 1}"
-           th:class="${status.index == currentPage} ? 'active' : ''"></a>
-    </div>
-</section>
-
-</body>
+      <!-- Pagination -->
+      <div class="pub-pagination" th:if="${pages != null and pages.length > 1}">
+        <a
+          th:each="pageRef,status : ${pages}"
+          th:href="@{/produits(page=${status.index}, search=${search}, categorieId=${selectedCategorieId})}"
+          th:text="${status.index + 1}"
+          th:class="${status.index == currentPage} ? 'active' : ''"
+        ></a>
+      </div>
+    </section>
+  </body>
 </html>
